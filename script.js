@@ -1,58 +1,69 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // Curseur personnalisé
+    // Curseur personnalisé (désactivé sur tactile)
     const cursor = document.querySelector('.custom-cursor');
-    document.addEventListener('mousemove', (e) => {
-        cursor.style.left = e.clientX + 'px';
-        cursor.style.top = e.clientY + 'px';
-    });
+    const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    if (cursor && !isTouch) {
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+    } else if (cursor) {
+        cursor.style.display = 'none';
+    }
 
     // Activer le curseur au survol des éléments interactifs
-    const interactiveElements = document.querySelectorAll('a, button, .project-card, .icon-circle, input, textarea');
-    interactiveElements.forEach(el => {
-        el.addEventListener('mouseenter', () => {
-            cursor.classList.add('active');
+    if (cursor && !isTouch) {
+        const interactiveElements = document.querySelectorAll('a, button, .project-card, .icon-circle, input, textarea');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('active'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('active'));
         });
-        el.addEventListener('mouseleave', () => {
-            cursor.classList.remove('active');
-        });
-    });
+    }
 
     // Mobile menu toggle
     const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
     const navMenu = document.querySelector('.nav-menu');
     
-    mobileMenuBtn.addEventListener('click', function() {
-        this.classList.toggle('active');
-        navMenu.classList.toggle('active');
-    });
+    if (mobileMenuBtn && navMenu) {
+        mobileMenuBtn.addEventListener('click', function() {
+            this.classList.toggle('active');
+            navMenu.classList.toggle('active');
+            document.body.classList.toggle('menu-open', navMenu.classList.contains('active'));
+        });
+        document.addEventListener('click', function(e) {
+            if (navMenu.classList.contains('active') && !navMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                mobileMenuBtn.classList.remove('active');
+                navMenu.classList.remove('active');
+                document.body.classList.remove('menu-open');
+            }
+        });
+    }
     
     // Close mobile menu when clicking on a link
     const navLinks = document.querySelectorAll('.nav-link');
     navLinks.forEach(link => {
         link.addEventListener('click', function() {
-            mobileMenuBtn.classList.remove('active');
-            navMenu.classList.remove('active');
+            if (mobileMenuBtn && navMenu) {
+                mobileMenuBtn.classList.remove('active');
+                navMenu.classList.remove('active');
+                document.body.classList.remove('menu-open');
+            }
         });
     });
     
     // Smooth scrolling for anchor links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        
-        const targetId = this.getAttribute('href');
-        const targetElement = document.querySelector(targetId);
-        
-        if (targetElement) {
-            window.scrollTo({
-                top: targetElement.offsetTop - 80,
-                behavior: 'smooth'
-            });
-        }
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            e.preventDefault();
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
     });
-});
 
-    
     // Navbar background change on scroll
     window.addEventListener('scroll', function() {
         const navbar = document.querySelector('.navbar');
@@ -65,68 +76,53 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         }
     });
     
-    // Animate progress bars when they come into view
-    const progressBars = document.querySelectorAll('.progress-fill');
-    
-    function animateProgressBars() {
-        progressBars.forEach((bar, index) => {
-            const width = bar.style.width;
-            bar.style.width = '0';
-            
-            setTimeout(() => {
-                bar.style.width = width;
-            }, index * 200);
-        });
-    }
-    
-    // Intersection Observer for animations
-    const observerOptions = {
-        threshold: 0.2
-    };
-    
+    // Intersection Observer for section animations
+    const observerOptions = { threshold: 0.2 };
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                if (entry.target.classList.contains('skills')) {
-                    animateProgressBars();
-                }
                 entry.target.classList.add('animate-in');
                 observer.unobserve(entry.target);
             }
         });
     }, observerOptions);
-    
-    // Observe all sections
-    document.querySelectorAll('section').forEach(section => {
-        observer.observe(section);
+    document.querySelectorAll('section').forEach(section => observer.observe(section));
+
+    // Flip cards: clic ou touche pour retourner (mobile + accessibilité)
+    document.querySelectorAll('.flip-card').forEach(card => {
+        card.addEventListener('click', function(e) {
+            e.preventDefault();
+            this.classList.toggle('flipped');
+        });
+        card.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                this.classList.toggle('flipped');
+            }
+        });
     });
     
-    // Form submission
+    // Form submission (mailto)
     const contactForm = document.getElementById('messageForm');
     if (contactForm) {
         contactForm.addEventListener('submit', function(e) {
             e.preventDefault();
-            
-            // Get form values
-            const name = this.querySelector('input[type="text"]').value;
-            const email = this.querySelector('input[type="email"]').value;
-            const message = this.querySelector('textarea').value;
-            
-            // Here you would typically send the data to a server
-            console.log('Form submitted:', { name, email, message });
-            
-            // Show success message with style
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            if (!name || !email || !message) return;
+            const subject = `Portfolio - Message de ${name}`;
+            const body = `${message}%0D%0A%0D%0A---%0D%0ANom: ${name}%0D%0AEmail: ${email}`;
+            window.location.href = `mailto:elkhonsihlal@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
             const successMsg = document.createElement('div');
             successMsg.className = 'form-success';
-            successMsg.textContent = 'Message sent successfully!';
+            successMsg.textContent = 'Ouverture de votre client mail...';
+            successMsg.setAttribute('role', 'status');
             this.appendChild(successMsg);
-            
             setTimeout(() => {
                 successMsg.style.opacity = '0';
                 setTimeout(() => successMsg.remove(), 500);
             }, 3000);
-            
-            // Reset form
             this.reset();
         });
     }
@@ -207,7 +203,8 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
     
     // Set current year in footer
-    document.getElementById('current-year').textContent = new Date().getFullYear();
+    const yearEl = document.getElementById('current-year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
     
     // Add glitch effect to section titles randomly
     const sectionTitles = document.querySelectorAll('.section-title');
@@ -261,59 +258,44 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     
     // Initialize particles
     createParticles();
-});
 
-// Effets de particules interactives
-document.addEventListener('mousemove', (e) => {
-    if (Math.random() > 0.7) {
-        const particle = document.createElement('div');
-        particle.className = 'particle';
-        particle.style.left = e.clientX + 'px';
-        particle.style.top = e.clientY + 'px';
-        particle.style.backgroundColor = 
-            Math.random() > 0.5 ? 'var(--primary-color)' : 'var(--secondary-color)';
-        document.body.appendChild(particle);
-        
-        setTimeout(() => {
-            particle.style.opacity = '0';
-            particle.style.transform = 'scale(2)';
-            setTimeout(() => particle.remove(), 500);
-        }, 1000);
-    }
-});
-
-// Animation de texte futuriste
-const titles = document.querySelectorAll('.section-title, .nav-logo');
-titles.forEach(title => {
-    const letters = title.textContent.split('');
-    title.innerHTML = letters.map(letter => 
-        `<span class="glitch-char">${letter}</span>`
-    ).join('');
-    
-    setInterval(() => {
-        const chars = title.querySelectorAll('.glitch-char');
-        chars.forEach(char => {
-            if (Math.random() > 0.9) {
-                char.style.textShadow = '0 0 5px white';
-                char.style.animation = 'glitch-effect 0.3s linear';
+    // Effets de particules au survol (léger, pour ne pas surcharger)
+    let particleTimeout;
+    document.addEventListener('mousemove', (e) => {
+        if (particleTimeout) return;
+        particleTimeout = setTimeout(() => {
+            if (Math.random() > 0.85) {
+                const particle = document.createElement('div');
+                particle.className = 'particle particle-temp';
+                particle.style.left = e.clientX + 'px';
+                particle.style.top = e.clientY + 'px';
+                particle.style.width = '4px';
+                particle.style.height = '4px';
+                particle.style.backgroundColor = Math.random() > 0.5 ? 'var(--primary-color)' : 'var(--secondary-color)';
+                document.body.appendChild(particle);
                 setTimeout(() => {
-                    char.style.textShadow = '';
-                    char.style.animation = '';
-                }, 300);
+                    particle.style.opacity = '0';
+                    particle.style.transform = 'scale(2)';
+                    setTimeout(() => particle.remove(), 500);
+                }, 800);
             }
+            particleTimeout = null;
+        }, 100);
+    });
+
+    // Tooltips sur les compétences
+    document.querySelectorAll('.skill-item').forEach(item => {
+        item.addEventListener('mouseenter', function() {
+            const tooltip = document.createElement('span');
+            tooltip.className = 'skill-tooltip';
+            tooltip.setAttribute('role', 'tooltip');
+            tooltip.textContent = 'Maîtrise';
+            this.style.position = 'relative';
+            this.appendChild(tooltip);
         });
-    }, 100);
+        item.addEventListener('mouseleave', function() {
+            const tooltip = this.querySelector('.skill-tooltip');
+            if (tooltip) tooltip.remove();
+        });
+    });
 });
-    
-    // Affichage dynamique du niveau de compétence
-    item.addEventListener('mouseenter', function() {
-        const tooltip = document.createElement('div');
-        tooltip.className = 'skill-tooltip';
-        tooltip.textContent = `${this.textContent} - ${Math.floor(Math.random() * 20) + 80}%`;
-        this.appendChild(tooltip);
-    });
-    
-    item.addEventListener('mouseleave', function() {
-        const tooltip = this.querySelector('.skill-tooltip');
-        if (tooltip) tooltip.remove();
-    });

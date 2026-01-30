@@ -13,7 +13,6 @@
         href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body>
@@ -59,7 +58,7 @@
                         <span class="command">whoami</span>
                     </div>
                     <div class="terminal-output">
-                        <h1 class="glitch-text" data-text="JANE DOE">El khonsi ihlal</h1>
+                        <h1 class="glitch-text" data-text="EL KHONSI IHLAL">El khonsi ihlal</h1>
                         <h2 class="subtitle">JUNIOR FULLSTACK DEVELOPER & CYBERSECURITY ENTHUSIAST</h2>
                         <p class="description">Bridging the gap between user experience and security. Passionate about
                             crafting modern web solutions and exploring the world of ethical hacking.
@@ -67,7 +66,7 @@
                         <div class="hero-buttons">
                             <a href="#projects" class="btn-primary">EXPLORE PROJECTS</a>
                             <a href="#contact" class="btn-secondary">CONNECT WITH ME</a>
-                            <a href="/assets/cv-El khonsi-Ihlal.pdf" download class="btn-tertiary">
+                            <a href="assets/cv-El%20khonsi-Ihlal.pdf" download class="btn-tertiary">
                                 <i class="fas fa-download"></i> DOWNLOAD CV
                             </a>
                         </div>
@@ -120,22 +119,22 @@
                                 contribute meaningfully to a real-world project.</p>
                         </div>
                         <div class="about-icons">
-                            <div class="icon-circle">
+                            <a href="#skills" class="icon-circle" title="Voir mes compétences">
                                 <i class="fas fa-globe"></i>
-                                <div class="icon-hover-text">Web</div>
-                            </div>
-                            <div class="icon-circle">
-                                <i class="fas fa-cog"></i>
-                                <div class="icon-hover-text">Tech</div>
-                            </div>
-                            <div class="icon-circle">
+                                <span class="icon-hover-text">Skills</span>
+                            </a>
+                            <a href="#projects" class="icon-circle" title="Voir mes projets">
                                 <i class="fas fa-code"></i>
-                                <div class="icon-hover-text">Code</div>
-                            </div>
-                            <div class="icon-circle">
+                                <span class="icon-hover-text">Projets</span>
+                            </a>
+                            <a href="#contact" class="icon-circle" title="Me contacter">
+                                <i class="fas fa-envelope"></i>
+                                <span class="icon-hover-text">Contact</span>
+                            </a>
+                            <a href="#about" class="icon-circle" title="À propos">
                                 <i class="fas fa-user"></i>
-                                <div class="icon-hover-text">About</div>
-                            </div>
+                                <span class="icon-hover-text">About</span>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -155,76 +154,84 @@
                 </div>
 
                 <div class="skills-content">
-                    <div class="skills-grid">
-                        <div class="skill-category">
-                            <h3><i class="fas fa-desktop"></i> Frontend</h3>
-                            <div class="skill-list">
-                                <span class="skill-item">HTML/CSS</span>
-                                <span class="skill-item">JavaScript</span>
-                                <span class="skill-item">React.js</span>
-                                <span class="skill-item">Bootstrap</span>
-                                <span class="skill-item">Tailwind CSS</span>
-                                <span class="skill-item">SASS/SCSS</span>
+                    <div class="skills-flip-grid">
+                        <div class="flip-card" tabindex="0">
+                            <div class="flip-inner">
+                                <div class="flip-front">
+                                    <i class="fas fa-desktop"></i>
+                                    <h3>Frontend</h3>
+                                    <span class="flip-hint">Cliquez ou survolez</span>
+                                </div>
+                                <div class="flip-back">
+                                    <h3>Frontend</h3>
+                                    <div class="skill-list">
+                                        <span class="skill-item">HTML/CSS</span>
+                                        <span class="skill-item">JavaScript</span>
+                                        <span class="skill-item">React.js</span>
+                                        <span class="skill-item">Bootstrap</span>
+                                        <span class="skill-item">Tailwind CSS</span>
+                                        <span class="skill-item">SASS/SCSS</span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="skill-category">
-                            <h3><i class="fas fa-pencil-alt"></i> Programming Languages</h3>
-                            <div class="skill-list">
-                                <span class="skill-item">C/C++</span>
-                                <span class="skill-item">PHP</span>
-                                <span class="skill-item">JavaScript</span>
-                                <span class="skill-item">Python</span>
-                                <span class="skill-item">VBA</span>
-                                <span class="skill-item">Java</span>
+                        <div class="flip-card" tabindex="0">
+                            <div class="flip-inner">
+                                <div class="flip-front">
+                                    <i class="fas fa-code"></i>
+                                    <h3>Langages</h3>
+                                    <span class="flip-hint">Cliquez ou survolez</span>
+                                </div>
+                                <div class="flip-back">
+                                    <h3>Langages</h3>
+                                    <div class="skill-list">
+                                        <span class="skill-item">C/C++</span>
+                                        <span class="skill-item">PHP</span>
+                                        <span class="skill-item">JavaScript</span>
+                                        <span class="skill-item">Python</span>
+                                        <span class="skill-item">VBA</span>
+                                        <span class="skill-item">Java</span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="skill-category">
-                            <h3><i class="fas fa-server"></i> Backend</h3>
-                            <div class="skill-list">
-                                <span class="skill-item">Node.js</span>
-                                <span class="skill-item">PHP</span>
+                        <div class="flip-card" tabindex="0">
+                            <div class="flip-inner">
+                                <div class="flip-front">
+                                    <i class="fas fa-server"></i>
+                                    <h3>Backend</h3>
+                                    <span class="flip-hint">Cliquez ou survolez</span>
+                                </div>
+                                <div class="flip-back">
+                                    <h3>Backend</h3>
+                                    <div class="skill-list">
+                                        <span class="skill-item">Node.js</span>
+                                        <span class="skill-item">PHP</span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="skill-category">
-                            <h3><i class="fas fa-network-wired"></i> Networks</h3>
-                            <div class="skill-list">
-                                <span class="skill-item">Cisco Packet Tracer</span>
-                                <span class="skill-item">TCP/IP</span>
-                                <span class="skill-item">Wireshark</span>
+                        <div class="flip-card" tabindex="0">
+                            <div class="flip-inner">
+                                <div class="flip-front">
+                                    <i class="fas fa-network-wired"></i>
+                                    <h3>Réseaux</h3>
+                                    <span class="flip-hint">Cliquez ou survolez</span>
+                                </div>
+                                <div class="flip-back">
+                                    <h3>Réseaux</h3>
+                                    <div class="skill-list">
+                                        <span class="skill-item">Cisco Packet Tracer</span>
+                                        <span class="skill-item">TCP/IP</span>
+                                        <span class="skill-item">Wireshark</span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
-
-                    <div class="proficiency">
-                        <h3>> PROFICIENCY</h3>
-                        <div class="proficiency-bars">
-                            <div class="proficiency-item">
-                                <div class="proficiency-label">Frontend & Backend Development</div>
-                                <span class="percentage">85%</span>
-                                <div class="progress-bar">
-                                    <div class="progress-fill" style="width: 85%"></div>
-                                </div>
-                            </div>
-                            <div class="proficiency-item">
-                                <div class="proficiency-label">Programming Languages</div>
-                                <span class="percentage">90%</span>
-                                <div class="progress-bar">
-                                    <div class="progress-fill" style="width: 90%"></div>
-                                </div>
-                            </div>
-                            <div class="proficiency-item">
-                                <div class="proficiency-label">Networks</div>
-                                <span class="percentage">75%</span>
-                                <div class="progress-bar">
-                                    <div class="progress-fill" style="width: 75%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
                 </div>
             </div>
         </div>
@@ -246,7 +253,7 @@
             <div class="projects-grid">
                 <div class="project-card" data-tech="react threejs">
                     <div class="project-image">
-                        <img src="/assets/hayaomiyazaki.jpg" alt="Neural Interface">
+                        <img src="assets/hayaomiyazaki.jpg" alt="Neural Interface">
                         <div class="project-overlay">
                             <div class="project-icon-links">
                                 <a href="https://yahwrld.github.io/Portfolio9/" class="project-icon" title="View Live"
@@ -273,7 +280,7 @@
 
                 <div class="project-card" data-tech="react">
                     <div class="project-image">
-                        <img src="/assets/projet1.png" alt="Netrunner Blog">
+                        <img src="assets/projet1.png" alt="Netrunner Blog">
                         <div class="project-overlay">
                             <div class="project-icon-links">
                                 <a href="https://bytebloomee745.github.io/GestionHotel/" class="project-icon"
@@ -292,14 +299,14 @@
                         </div>
                     </div>
                     <div class="project-info">
-                        <h3> Hôtel ÉCLAT</h3>
+                        <h3>Hôtel ÉCLAT</h3>
                         <p>A bespoke digital solution designed for Hôtel ÉCLAT, a luxury establishment, to streamline
                             operations and elevate guest experiences.</p>
                     </div>
                 </div>
                 <div class="project-card" data-tech="threejs">
                     <div class="project-image">
-                        <img src="/assets/projet2.png" alt="Virtual Reality App">
+                        <img src="assets/projet2.png" alt="Virtual Reality App">
                         <div class="project-overlay">
                             <div class="project-icon-links">
                                 <a href="https://bytebloomee745.github.io/Menuishop/" class="project-icon"
@@ -363,7 +370,7 @@
                 </div>
                 <div class="contact-form">
                     <h3>> SEND_MESSAGE</h3>
-                    <form id="messageForm" onsubmit="sendEmail(); return false">
+                    <form id="messageForm">
                         <div class="form-group">
                             <input type="text" id="name" placeholder="Name" required>
                         </div>
@@ -382,18 +389,6 @@
         </div>
     </section>
 
-    <script>
-        function sendEmail() {
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const message = document.getElementById('message').value;
-
-            const subject = `Message from ${name}`;
-            const body = `${message}%0D%0A%0D%0AFrom: ${name}%0D%0AEmail: ${email}`;
-
-            window.location.href = `mailto:elkhonsihlal@gmail?subject=${encodeURIComponent(subject)}&body=${body}`;
-        }
-    </script>
 
     <footer class="footer">
         <div class="container">
